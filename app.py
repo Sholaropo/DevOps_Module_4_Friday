@@ -1,0 +1,25 @@
+from flask import Flask, request, render_template
+import socket
+
+app = Flask(__name__)
+
+def get_container_ip():
+   try:     
+    hostname = socket.gethostname()
+    ip_address = socket.gethostbyname()
+    return ip_address
+except:
+    return "Unknown"
+
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        name = request.form.get('name', 'Guest')
+        ip_address = get_container_ip()
+        greeting = f"Hello, {name}, i am greeting you from python container with ip {ip_address}.
+        return render_template('index.html', greeting = greeting)"
+    else:
+        return render_template('index.html', greeting = None) 
+    
+
